@@ -28,7 +28,7 @@ the console (`DOCS_URL` in `lib/site.ts`, `sdk-app.oragonlabs.com/docs`).
 |---|---|
 | `app/globals.css` | **The design system** — all tokens, blueprint grid, buttons |
 | `lib/site.ts` | Origin resolution, sitemap routes, `pageMetadata()` |
-| `components/Nav.tsx` | Fixed nav; transparent over hero → solid on scroll |
+| `components/Nav.tsx` | Fixed nav; transparent over hero → solid on scroll; Dashboard instead of Sign in / Sign up when signed in on the console |
 | `components/PageHero.tsx` | Shared hero for subpages |
 | `components/Reveal.tsx` | Scroll-triggered fade-and-rise |
 | `components/Brand.tsx` | The "Fault O" mark, wordmark and lockup — `Mark` / `Wordmark` / `Logo` |

@@ -5,7 +5,13 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Logo } from "./Brand";
 import { addFrom } from "./DocsLink";
-import { DOCS_URL, SIGN_IN_URL, SIGN_UP_URL } from "@/lib/site";
+import {
+  DASHBOARD_URL,
+  DOCS_URL,
+  SIGN_IN_URL,
+  SIGN_UP_URL,
+  SIGNED_IN_COOKIE,
+} from "@/lib/site";
 
 // Docs live on the console (sdk-app.oragonlabs.com); next/link renders an
 // absolute href as a plain <a>.
@@ -20,8 +26,16 @@ const LINKS = [
   // { label: "Investors", href: "/investors" },
 ];
 
+/** Whether the console has said someone is signed in (see SIGNED_IN_COOKIE). */
+function consoleSignedIn(): boolean {
+  return document.cookie
+    .split(";")
+    .some((c) => c.trim().startsWith(`${SIGNED_IN_COOKIE}=1`));
+}
+
 export default function Nav() {
   const [solid, setSolid] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const close = () => setOpen(false);
@@ -32,6 +46,23 @@ export default function Nav() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Read after mount (the page is prerendered signed out), and again when
+  // the tab comes back, in case the visitor signed in or out meanwhile.
+  useEffect(() => {
+    const check = () => setSignedIn(consoleSignedIn());
+    check();
+    window.addEventListener("focus", check);
+    return () => window.removeEventListener("focus", check);
+  }, []);
+
+  // Signed in on the console: one Dashboard link; otherwise Sign in, Sign up.
+  const account = signedIn
+    ? [{ label: "Dashboard", href: DASHBOARD_URL }]
+    : [
+        { label: "Sign in", href: SIGN_IN_URL },
+        { label: "Sign up", href: SIGN_UP_URL },
+      ];
 
   // Routes whose hero is light, so the nav must use dark ink over them.
   const LIGHT_HERO = ["/labs"];
@@ -83,22 +114,17 @@ export default function Nav() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
-            href={SIGN_IN_URL}
-            className={`hidden min-h-11 items-center px-2 text-[13px] font-semibold uppercase tracking-[0.5px] opacity-80 transition-opacity hover:opacity-60 md:flex ${
-              onDark ? "text-white" : "text-ink"
-            }`}
-          >
-            Sign in
-          </a>
-          <a
-            href={SIGN_UP_URL}
-            className={`hidden min-h-11 items-center px-2 text-[13px] font-semibold uppercase tracking-[0.5px] opacity-80 transition-opacity hover:opacity-60 md:flex ${
-              onDark ? "text-white" : "text-ink"
-            }`}
-          >
-            Sign up
-          </a>
+          {account.map((a) => (
+            <a
+              key={a.href}
+              href={a.href}
+              className={`hidden min-h-11 items-center px-2 text-[13px] font-semibold uppercase tracking-[0.5px] opacity-80 transition-opacity hover:opacity-60 md:flex ${
+                onDark ? "text-white" : "text-ink"
+              }`}
+            >
+              {a.label}
+            </a>
+          ))}
           {/* Wrapped: `.btn` sets display and would beat Tailwind's `hidden`. */}
           <span className="hidden md:block">
             <Link href="/#contact" className="btn">
@@ -142,18 +168,15 @@ export default function Nav() {
               {l.label}
             </Link>
           ))}
-          <a
-            href={SIGN_IN_URL}
-            className="block border-b border-line py-3.5 text-[13px] font-semibold uppercase tracking-[0.5px]"
-          >
-            Sign in
-          </a>
-          <a
-            href={SIGN_UP_URL}
-            className="block border-b border-line py-3.5 text-[13px] font-semibold uppercase tracking-[0.5px]"
-          >
-            Sign up
-          </a>
+          {account.map((a) => (
+            <a
+              key={a.href}
+              href={a.href}
+              className="block border-b border-line py-3.5 text-[13px] font-semibold uppercase tracking-[0.5px]"
+            >
+              {a.label}
+            </a>
+          ))}
           <Link
             href="/#contact"
             onClick={close}

@@ -37,6 +37,14 @@ export const SIGN_IN_URL = `${CONSOLE_URL}/login`;
 export const SIGN_UP_URL = `${CONSOLE_URL}/signup`;
 /** The SDK docs, public on the console: no account needed to read them. */
 export const DOCS_URL = `${CONSOLE_URL}/docs`;
+/** A signed-in developer's account page on the console. */
+export const DASHBOARD_URL = `${CONSOLE_URL}/dashboard`;
+/**
+ * Set by the console on the oragonlabs.com domain while someone is signed
+ * in there (it holds no token, only that fact, and ends with the sign-in).
+ * The nav reads it to show Dashboard instead of Sign in / Sign up.
+ */
+export const SIGNED_IN_COOKIE = "oragon_signed_in";
 
 /**
  * Per-page metadata. The root layout's `openGraph` block is inherited
