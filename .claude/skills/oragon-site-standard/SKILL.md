@@ -86,7 +86,9 @@ off the homepage unless the user says otherwise.
 - Copy buttons are the **copy icon** (tick once copied), never the word
   "Copy", on the website and in the console.
 - Nav: Labs · Models · Products · SDK · Docs · About, then Sign in, Sign up,
-  Partner with us. The full menu shows from `xl` (1280px); below that the
+  Partner with us. Signed in on the console (cookie `oragon_signed_in` on the
+  oragonlabs.com domain, set by `shareSignIn` in `oragon-app/app.js`), Sign in
+  and Sign up become one Dashboard link, as in the console's docs header. The full menu shows from `xl` (1280px); below that the
   menu button.
 
 ## The site and the console stay in step
