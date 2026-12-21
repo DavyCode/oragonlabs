@@ -2,24 +2,29 @@ import Image from "next/image";
 import Reveal from "../Reveal";
 import { Arrow } from "../Icons";
 
-/* Organisations using Oragonlabs. Logos are each product's own app icon,
-   copied into public/logos. */
+/* Who runs on Oragon. Each card says whether it is a customer or a product
+   Oragonlabs built itself (owner, 2026-12-21: Shiga is a customer; Voiceit
+   and Choredesk are ours), so nobody reads our own products as customers.
+   Logos are each product's own app icon, copied into public/logos. */
 const ORGS = [
   {
     name: "Shiga",
     note: "Business payments",
+    by: "Customer",
     href: "https://business.payshiga.com/login",
     logo: "/logos/shiga.png",
   },
   {
     name: "Voiceit",
     note: "Live dictation and voice notes",
+    by: "Built by us on Oragon",
     href: "https://voiceit.oragonlabs.com/",
     logo: "/logos/voiceit.svg",
   },
   {
     name: "Choredesk",
     note: "Oversight for AI-written software",
+    by: "Built by us on Oragon",
     href: "https://choredesk.oragonlabs.com/",
     logo: "/logos/choredesk.svg",
   },
@@ -63,7 +68,7 @@ export default function InUse() {
               Already running on Oragonlabs.
             </h2>
             <p className="mt-6 max-w-[60ch] text-[17px] leading-relaxed text-ink-2">
-              Organisations using Oragonlabs technology today.
+              A customer, and two products we built on Oragon ourselves.
             </p>
           </Reveal>
 
@@ -87,7 +92,8 @@ export default function InUse() {
                       height={48}
                       className="rounded-[10px]"
                     />
-                    <span className="display mt-6 text-[clamp(22px,2.4vw,28px)]">
+                    <span className="eyebrow mt-6">{o.by}</span>
+                    <span className="display mt-3 text-[clamp(22px,2.4vw,28px)]">
                       {o.name}
                     </span>
                     <span className="mt-3 font-mono text-[11px] uppercase tracking-[1px] text-grey">

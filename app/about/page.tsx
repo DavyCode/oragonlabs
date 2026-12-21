@@ -71,7 +71,7 @@ const VALUES_IN_PRACTICE = [
   },
   {
     k: "Applied, not abstract",
-    v: "Every research direction is chosen because a real institution has the problem today, not because it is fashionable.",
+    v: "Every research direction starts from the problems institutions tell us about, not from what is fashionable.",
   },
   {
     k: "Local by construction",

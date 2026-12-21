@@ -36,13 +36,8 @@ export default function SdkPage() {
         lede="Oragon is the Oragonlabs engine as a Python package. Local-first model serving for software that has to work: on hardware you don't control, with data that can't leave. One install, no API key."
         actions={
           <>
-            <a
-              href={SIGNUP_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-on-dark"
-            >
-              Sign up for a license key <Arrow />
+            <a href="#install" className="btn btn-on-dark">
+              Start now, no account <Arrow />
             </a>
             <DocsLink className="btn btn-pill border-white/35 bg-transparent text-white hover:bg-white hover:text-black">
               Read the docs <Arrow />
@@ -52,7 +47,7 @@ export default function SdkPage() {
       />
 
       {/* --- Install --------------------------------------------------- */}
-      <section className="bg-white">
+      <section id="install" className="bg-white">
         <div className="px-5 py-20 md:px-12 md:py-24">
           <div className="mx-auto max-w-[1180px]">
             <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
@@ -81,7 +76,7 @@ export default function SdkPage() {
                     rel="noreferrer"
                     className="btn"
                   >
-                    Sign up for a license key <Arrow />
+                    Free account, after 10 million tokens <Arrow />
                   </a>
                   <a
                     href={PYPI_URL}
