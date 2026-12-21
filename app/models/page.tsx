@@ -59,13 +59,13 @@ const RUNS: { tag: string; title: string; body: string; command?: string }[] = [
    the defaults of 4 lanes and a 4,096-token context. Licences are each
    model's own, from the catalogue. */
 const SUPPORTED: [string, string, string, string, string, string][] = [
-  ["qwen2.5-0.5b", "4-bit (Q4_K_M)", "0.6 GB", "1.7 GB", "Apache-2.0", "Decisions, extraction, classification; the fastest"],
-  ["qwen3-0.6b", "8-bit (Q8_0)", "0.8 GB", "3.2 GB", "Apache-2.0", "General chat on very small machines"],
-  ["qwen2.5-1.5b", "4-bit (Q4_K_M)", "1.3 GB", "2.4 GB", "Apache-2.0", "The default: chat, tools, grounded answers"],
-  ["phi-4-mini", "4-bit (Q4_K_M)", "2.7 GB", "5.4 GB", "MIT", "Reasoning-heavy tasks on a capable laptop"],
-  ["qwen3-8b-standard", "4-bit (Q4_K_M)", "5.4 GB", "8.3 GB", "Apache-2.0", "Server-class answer quality"],
-  ["phi-4-14b", "4-bit (Q4_K_M)", "9.1 GB", "13.0 GB", "MIT", "The strongest in this list"],
-  ["qwen3-30b-a3b", "4-bit (Q4_K_M)", "18.8 GB", "20.9 GB", "Apache-2.0", "Server deployments"],
+  ["qwen2.5-0.5b", "Q4_K_M", "0.6 GB", "1.7 GB", "Apache-2.0", "Decisions, extraction, classification; the fastest"],
+  ["qwen3-0.6b", "Q8_0", "0.8 GB", "3.2 GB", "Apache-2.0", "General chat on very small machines"],
+  ["qwen2.5-1.5b", "Q4_K_M", "1.3 GB", "2.4 GB", "Apache-2.0", "The default: chat, tools, grounded answers"],
+  ["phi-4-mini", "Q4_K_M", "2.7 GB", "5.4 GB", "MIT", "Reasoning-heavy tasks on a capable laptop"],
+  ["qwen3-8b-standard", "Q4_K_M", "5.4 GB", "8.3 GB", "Apache-2.0", "Server-class answer quality"],
+  ["phi-4-14b", "Q4_K_M", "9.1 GB", "13.0 GB", "MIT", "The strongest in this list"],
+  ["qwen3-30b-a3b", "Q4_K_M", "18.8 GB", "20.9 GB", "Apache-2.0", "Server deployments"],
 ];
 
 export default function ModelsPage() {
