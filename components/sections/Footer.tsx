@@ -20,6 +20,7 @@ const COLUMNS = [
       ["Oragon models", "/models"],
       ["Oragon SDK", "/sdk"],
       ["Docs", DOCS_URL],
+      ["Changelog", "/changelog"],
       ["Oragon on PyPI", "https://pypi.org/project/oragon/"],
       ["Sign up", SIGN_UP_URL],
       ["Sign in", SIGN_IN_URL],
