@@ -1,6 +1,6 @@
 import { Logo } from "../Brand";
 import DocsLink from "../DocsLink";
-import { DOCS_URL, SIGN_IN_URL, SIGN_UP_URL } from "@/lib/site";
+import { CHANGELOG_URL, DOCS_URL, SIGN_IN_URL, SIGN_UP_URL } from "@/lib/site";
 
 const COLUMNS = [
   {
@@ -20,7 +20,7 @@ const COLUMNS = [
       ["Oragon models", "/models"],
       ["Oragon SDK", "/sdk"],
       ["Docs", DOCS_URL],
-      ["Changelog", "/changelog"],
+      ["Changelog", CHANGELOG_URL],
       ["Oragon on PyPI", "https://pypi.org/project/oragon/"],
       ["Sign up", SIGN_UP_URL],
       ["Sign in", SIGN_IN_URL],
