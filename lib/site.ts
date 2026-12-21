@@ -23,6 +23,8 @@ function resolveSiteUrl(): string {
 export const SITE_URL = resolveSiteUrl();
 
 export const SITE_NAME = "Oragonlabs";
+/** The open-source Oragon SDK: code, README and the published benchmarks. */
+export const GITHUB_URL = "https://github.com/OragonLabs/oragon-sdk";
 
 /**
  * The Oragon console (sign up, sign in, password reset, dashboard, docs).
@@ -33,7 +35,7 @@ export const CONSOLE_URL = (
   process.env.NEXT_PUBLIC_CONSOLE_URL || "https://sdk-app.oragonlabs.com"
 ).replace(/\/$/, "");
 export const SIGN_IN_URL = `${CONSOLE_URL}/login`;
-/** Where a developer makes a free account, e.g. after 100,000 chat tokens. */
+/** Where a developer makes a free account, e.g. after 10 million chat tokens. */
 export const SIGN_UP_URL = `${CONSOLE_URL}/signup`;
 /** The SDK docs, public on the console: no account needed to read them. */
 export const DOCS_URL = `${CONSOLE_URL}/docs`;

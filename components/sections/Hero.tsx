@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Arrow } from "../Icons";
+import { GITHUB_URL } from "@/lib/site";
 
 /* The 8-second test: a first-time visitor should know what Oragon is, who
    it is for and what to do next without scrolling. One headline, one line
-   under it, two actions. Everything else lives further down or on its own
+   under it, three actions (SDK, GitHub, talk to us). Everything else lives further down or on its own
    page. */
 export default function Hero() {
   return (
@@ -34,6 +35,14 @@ export default function Hero() {
               <Link href="/sdk" className="btn btn-on-dark">
                 Get the SDK <Arrow />
               </Link>
+              <a
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-pill border-white/35 bg-transparent text-white hover:bg-white hover:text-black"
+              >
+                GitHub <Arrow />
+              </a>
               <a
                 href="#contact"
                 className="btn btn-pill border-white/35 bg-transparent text-white hover:bg-white hover:text-black"

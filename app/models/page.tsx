@@ -163,11 +163,11 @@ export default function ModelsPage() {
 
             <Reveal>
               <h3 className="mt-16 text-[22px] font-semibold tracking-[-0.02em]">
-                Ready to download
+                Open models that run on Oragon today
               </h3>
               <p className="mt-2 max-w-[60ch] text-[15.5px] leading-relaxed text-ink-2">
-                Popular open models, set up and tested. Any other open-source
-                model works too.
+                Popular open models from other labs, set up and tested. These
+                are not Oragon models; any other open-source model works too.
               </p>
             </Reveal>
 

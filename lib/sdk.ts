@@ -43,7 +43,7 @@ export const SDK_POINTS = [
   {
     k: "04",
     title: "Your data stays yours",
-    body: "The engine ships inside the package. No API key, no telemetry. Prompts and answers never leave the machine.",
+    body: "No API key. Prompts, answers and audio never leave the machine; the free tier sends only weekly usage counts.",
   },
 ];
 
@@ -93,9 +93,8 @@ export const SDK_STATS = [
 export const PLATFORMS: [string, string][] = [
   ["Python", "3.9 to 3.13"],
   ["macOS 11+, Apple silicon", "Accelerated on the Apple GPU"],
-  ["Linux x86-64 (Ubuntu 24.04+, Debian 13+, Fedora 40+)", "CUDA, Vulkan (NVIDIA, AMD, Intel), or CPU"],
-  ["Linux arm64 (same versions)", "CPU"],
+  ["Linux x86-64 (Ubuntu 20.04+, Debian 11+, Red Hat 8+, Rocky, Alma, Fedora)", "CUDA, Vulkan (NVIDIA, AMD, Intel), or CPU"],
+  ["Linux arm64 (same systems)", "CPU"],
   ["Servers & GPUs", "pip install \"oragon[gpu]\" (Linux, Python 3.10+, NVIDIA)"],
-  ["RHEL 9, Ubuntu 22.04, Debian 12", "Coming soon"],
   ["Windows, Intel Macs", "Coming soon"],
 ];

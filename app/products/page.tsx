@@ -16,12 +16,11 @@ export const metadata: Metadata = pageMetadata({
   path: "/products",
 });
 
-/* Every entry is a research direction, not a shipping product. Status values
-   are placeholders; set them honestly per programme as work progresses. */
+/* Every entry is a research direction, not a shipping product. Change a
+   status only when the work has really moved. */
 const PRODUCTS = [
   {
     n: "01",
-    codename: "[codename]",
     title: "Intelligent video systems",
     summary:
       "Video understanding that runs on the cameras and servers an organisation already owns, detecting events rather than streaming footage to somebody else's cloud.",
@@ -31,12 +30,11 @@ const PRODUCTS = [
       ["Where it runs", "On-premise, on existing camera infrastructure"],
       ["Data leaving site", "Events only, not raw footage"],
       ["Connectivity", "Designed to operate offline"],
-      ["Status", "[research direction]"],
+      ["Status", "Research direction"],
     ],
   },
   {
     n: "02",
-    codename: "[codename]",
     title: "Assistive technology",
     summary:
       "AI that widens access for people with disabilities: speech, vision and language assistance that works on affordable devices, offline, in local languages.",
@@ -45,13 +43,11 @@ const PRODUCTS = [
     specs: [
       ["Where it runs", "On-device, mid-range and older phones"],
       ["Connectivity", "Full offline operation"],
-      ["Languages", "[local languages: confirm]"],
-      ["Status", "[research direction]"],
+      ["Status", "Research direction"],
     ],
   },
   {
     n: "03",
-    codename: "[codename]",
     title: "Identity & civil registration",
     summary:
       "Identity verification and civil registration infrastructure that runs on national systems, under national law, owned by the institution accountable for it.",
@@ -61,12 +57,11 @@ const PRODUCTS = [
       ["Where it runs", "Sovereign / national infrastructure"],
       ["Ownership", "Operated by the accountable institution"],
       ["Auditability", "Logged, inspectable, exportable"],
-      ["Status", "[research direction]"],
+      ["Status", "Research direction"],
     ],
   },
   {
     n: "04",
-    codename: "[codename]",
     title: "Defence & public safety",
     summary:
       "Decision-support and situational-awareness systems for national security institutions, built to work in denied, degraded and disconnected conditions.",
@@ -76,12 +71,11 @@ const PRODUCTS = [
       ["Where it runs", "Self-hosted, air-gap capable"],
       ["Connectivity", "Denied / degraded environments"],
       ["Dependencies", "No foreign provider in the loop"],
-      ["Status", "[research direction]"],
+      ["Status", "Research direction"],
     ],
   },
   {
     n: "05",
-    codename: "[codename]",
     title: "Clinical decision support",
     summary:
       "Diagnostic and triage support that runs inside the hospital, so no patient record leaves the building and the system survives a network outage.",
@@ -91,12 +85,11 @@ const PRODUCTS = [
       ["Where it runs", "On-premise, hospital-owned hardware"],
       ["Data residency", "Never leaves the building"],
       ["Connectivity", "Full offline operation"],
-      ["Status", "[research direction]"],
+      ["Status", "Research direction"],
     ],
   },
   {
     n: "06",
-    codename: "[codename]",
     title: "Financial infrastructure",
     summary:
       "AI infrastructure that satisfies local data-residency law by construction and is priced against local transaction economics.",
@@ -106,7 +99,7 @@ const PRODUCTS = [
       ["Where it runs", "In-country / private cloud"],
       ["Compliance", "Local data-protection law by design"],
       ["Tuning", "Local hardware and operating conditions"],
-      ["Status", "[research direction]"],
+      ["Status", "Research direction"],
     ],
   },
 ];
@@ -227,7 +220,7 @@ export default function ProductsPage() {
                     ["Install", "pip install oragon. No API key"],
                     ["Runs on", "macOS (Apple silicon), Linux x86-64 and arm64, CPU or GPU"],
                     ["Language", "Python 3.9 to 3.13; any OpenAI client over HTTP"],
-                    ["Pricing", "Free up to 4 concurrent requests, commercial use included"],
+                    ["Pricing", "Free up to 16 requests at once, commercial use included"],
                     ["Status", "Beta"],
                   ].map(([label, value]) => (
                     <div key={label} className="spec-cell">
@@ -282,7 +275,6 @@ export default function ProductsPage() {
                 <div className="rule-dashed pt-8">
                   <div className="mb-8 flex flex-wrap items-center gap-4">
                     <span className="font-mono text-[13px] text-grey">{p.n}</span>
-                    <span className="eyebrow">{p.codename}</span>
                   </div>
 
                   <div
@@ -341,13 +333,12 @@ export default function ProductsPage() {
                 to protect if deployed carelessly. The same principles that make
                 them sovereign make them accountable: data that stays in
                 jurisdiction stays subject to that jurisdiction&apos;s law, and
-                systems that are auditable can be audited. We publish our
+                systems that are auditable can be audited. We will publish our
                 data-handling terms, we design for logging and inspection, and we
                 take a position on deployments we will not support.
               </p>
               <p className="mt-6 text-[15px] text-white/40">
-                [Our data-handling and deployment policy is being finalised and
-                will be published here.]
+                Our data-handling and deployment policy will be published here.
               </p>
             </Reveal>
           </div>
