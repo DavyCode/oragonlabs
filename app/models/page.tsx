@@ -52,16 +52,20 @@ const RUNS: { tag: string; title: string; body: string; command?: string }[] = [
   },
 ];
 
-/* Ready-to-download models, from the console docs (oragon-app
-   docs/models.md). Keep in step with that page. */
-const SUPPORTED: [string, string, string][] = [
-  ["qwen2.5-0.5b", "0.6 GB", "Decisions, extraction, classification; the fastest"],
-  ["qwen3-0.6b", "0.8 GB", "General chat on very small machines"],
-  ["qwen2.5-1.5b", "1.3 GB", "The default: chat, tools, grounded answers"],
-  ["phi-4-mini", "2.7 GB", "Reasoning-heavy tasks on a capable laptop"],
-  ["qwen3-8b-standard", "5.4 GB", "Server-class answer quality"],
-  ["phi-4-14b", "9.1 GB", "The strongest single model available"],
-  ["qwen3-30b-a3b", "18.8 GB", "Server deployments"],
+/* Ready-to-download models, from the model catalogue (model.oragonlabs.com)
+   and the console docs (oragon-app docs/models.md). Keep in step with both.
+   Memory needed is the SDK's own preflight estimate (local/engine.py): the
+   file, plus each lane's context at the model's per-token cache cost, at
+   the defaults of 4 lanes and a 4,096-token context. Licences are each
+   model's own, from the catalogue. */
+const SUPPORTED: [string, string, string, string, string, string][] = [
+  ["qwen2.5-0.5b", "4-bit (Q4_K_M)", "0.6 GB", "1.7 GB", "Apache-2.0", "Decisions, extraction, classification; the fastest"],
+  ["qwen3-0.6b", "8-bit (Q8_0)", "0.8 GB", "3.2 GB", "Apache-2.0", "General chat on very small machines"],
+  ["qwen2.5-1.5b", "4-bit (Q4_K_M)", "1.3 GB", "2.4 GB", "Apache-2.0", "The default: chat, tools, grounded answers"],
+  ["phi-4-mini", "4-bit (Q4_K_M)", "2.7 GB", "5.4 GB", "MIT", "Reasoning-heavy tasks on a capable laptop"],
+  ["qwen3-8b-standard", "4-bit (Q4_K_M)", "5.4 GB", "8.3 GB", "Apache-2.0", "Server-class answer quality"],
+  ["phi-4-14b", "4-bit (Q4_K_M)", "9.1 GB", "13.0 GB", "MIT", "The strongest in this list"],
+  ["qwen3-30b-a3b", "4-bit (Q4_K_M)", "18.8 GB", "20.9 GB", "Apache-2.0", "Server deployments"],
 ];
 
 export default function ModelsPage() {
@@ -173,25 +177,39 @@ export default function ModelsPage() {
 
             <Reveal delay={80}>
               <div className="mt-6 overflow-x-auto border border-line bg-white">
-                <table className="w-full min-w-[560px] text-left text-[15px]">
+                <table className="w-full min-w-[860px] text-left text-[15px]">
                   <thead>
                     <tr className="border-b border-line">
                       <th className="eyebrow px-6 py-4 text-[11.5px]">Model</th>
+                      <th className="eyebrow px-6 py-4 text-[11.5px]">Quantization</th>
                       <th className="eyebrow px-6 py-4 text-[11.5px]">Download</th>
+                      <th className="eyebrow px-6 py-4 text-[11.5px]">Memory needed</th>
+                      <th className="eyebrow px-6 py-4 text-[11.5px]">Licence</th>
                       <th className="eyebrow px-6 py-4 text-[11.5px]">Good at</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {SUPPORTED.map(([name, size, use]) => (
+                    {SUPPORTED.map(([name, quant, size, memory, licence, use]) => (
                       <tr key={name} className="border-b border-line last:border-b-0">
                         <td className="px-6 py-4 font-mono text-[13.5px]">{name}</td>
+                        <td className="px-6 py-4 text-ink-2">{quant}</td>
                         <td className="px-6 py-4 text-ink-2">{size}</td>
+                        <td className="px-6 py-4 text-ink-2">{memory}</td>
+                        <td className="px-6 py-4 text-ink-2">{licence}</td>
                         <td className="px-6 py-4 text-ink-2">{use}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
+              <p className="mt-4 max-w-[72ch] text-[14px] leading-relaxed text-grey">
+                Memory needed is about what the model takes with the default 4
+                lanes and a 4,096-token context; more lanes or a longer context
+                need more. Every licence allows commercial use. Other
+                quantizations work too: smaller files are faster and lighter
+                but lose some quality. <code className="font-mono text-[13px]">python -m oragon doctor</code>{" "}
+                tells you what fits your machine.
+              </p>
             </Reveal>
 
             <Reveal>
