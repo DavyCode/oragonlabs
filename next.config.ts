@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { CHANGELOG_URL } from "./lib/site";
 
 /* Baseline security headers. No inline-script CSP here — the framework
    injects its own inline bootstrap, so a CSP needs nonces to be worth
@@ -21,6 +22,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   headers() {
     return Promise.resolve([{ source: "/:path*", headers: securityHeaders }]);
+  },
+  redirects() {
+    return Promise.resolve([
+      { source: "/changelog", destination: CHANGELOG_URL, permanent: false },
+    ]);
   },
 };
 

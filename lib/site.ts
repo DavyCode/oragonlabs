@@ -25,6 +25,8 @@ export const SITE_URL = resolveSiteUrl();
 export const SITE_NAME = "Oragonlabs";
 /** The open-source Oragon SDK: code, README and the published benchmarks. */
 export const GITHUB_URL = "https://github.com/OragonLabs/oragon-sdk";
+/** What changed in each release, SDK and engine. /changelog redirects here. */
+export const CHANGELOG_URL = `${GITHUB_URL}/blob/main/CHANGELOG.md`;
 
 /**
  * The Oragon console (sign up, sign in, password reset, dashboard, docs).
@@ -90,6 +92,5 @@ export const ROUTES = [
   { path: "/products", priority: 0.8 },
   { path: "/sdk", priority: 0.8 },
   { path: "/about", priority: 0.7 },
-  { path: "/changelog", priority: 0.6 },
   // Hidden for now, with the page: { path: "/investors", priority: 0.6 },
 ] as const;
