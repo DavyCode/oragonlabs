@@ -29,7 +29,7 @@ Use these facts as written. Do not invent new claims, numbers or products.
 | Never say | "large models", "large-model intelligence", "98–99% of large models" or any quality percentage vs other models. The user removed these. |
 | Oragon SDK | `pip install oragon`. Runs **any open-source language model**, models you trained or fine-tuned yourself (`oragon import ./my-model.gguf`), and Oragon's own models. **No GPU needed for any model.** Data never leaves the machine. No API key. |
 | Measured SDK numbers | 16 requests at once on CPU only; 6,000-request flood test, none dropped; 0.8s from start to first answer. Source: `lib/sdk.ts` `SDK_STATS`. Only these, unless the user supplies new measured figures. |
-| In use | Shiga (business payments), Voiceit (live dictation and voice notes), Choredesk (oversight for AI-written software). |
+| In use | Shiga (business payments) is a **customer**; Voiceit (live dictation and voice notes) and Choredesk (oversight for AI-written software) are **built by us on Oragon**. Each card says which; never call our own products customers. |
 | Live product | Voiceit, https://voiceit.oragonlabs.com/ (the hero card links there, new tab). |
 
 A new number, customer, product or capability needs the user's source. If

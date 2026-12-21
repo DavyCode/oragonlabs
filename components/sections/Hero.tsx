@@ -25,13 +25,9 @@ export default function Hero() {
             <h1 className="display text-white text-[clamp(38px,5.2vw,66px)]">
               AI you own, instead of AI you rent.
             </h1>
-            <p className="mt-7 max-w-[56ch] text-[17px] leading-relaxed text-white/70 md:text-[18px]">
-              Oragonlabs builds the infrastructure layer for private and personal
-              AI: private by design, owned rather than rented, and sovereign
-              wherever it runs. Software an institution installs on the machines
-              it already owns, so the data never has to leave.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            {/* Developers first: the SDK and GitHub sit right under the
+                headline, above the paragraph for institutions. */}
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link href="/sdk" className="btn btn-on-dark">
                 Get the SDK <Arrow />
               </Link>
@@ -50,6 +46,12 @@ export default function Hero() {
                 Talk to us <Arrow />
               </a>
             </div>
+            <p className="mt-9 max-w-[56ch] text-[17px] leading-relaxed text-white/70 md:text-[18px]">
+              Oragonlabs builds the infrastructure layer for private and personal
+              AI: private by design, owned rather than rented, and sovereign
+              wherever it runs. Software an institution installs on the machines
+              it already owns, so the data never has to leave.
+            </p>
           </div>
 
           {/* Floating card: the first shipped product. It opens on Voiceit's

@@ -5,6 +5,7 @@ import Reveal from "@/components/Reveal";
 import Contact from "@/components/sections/Contact";
 import WhatWeBuild from "@/components/sections/WhatWeBuild";
 import { Arrow } from "@/components/Icons";
+import DocsLink from "@/components/DocsLink";
 import Link from "next/link";
 import { InstallLine } from "@/components/CodeBlock";
 import { INSTALL, PYPI_URL } from "@/lib/sdk";
@@ -333,13 +334,13 @@ export default function ProductsPage() {
                 to protect if deployed carelessly. The same principles that make
                 them sovereign make them accountable: data that stays in
                 jurisdiction stays subject to that jurisdiction&apos;s law, and
-                systems that are auditable can be audited. We will publish our
-                data-handling terms, we design for logging and inspection, and we
+                systems that are auditable can be audited. We publish what our
+                software sends, we design for logging and inspection, and we
                 take a position on deployments we will not support.
               </p>
-              <p className="mt-6 text-[15px] text-white/40">
-                Our data-handling and deployment policy will be published here.
-              </p>
+              <DocsLink path="/data" className="link-arrow mt-6 text-white">
+                What leaves your machine <Arrow />
+              </DocsLink>
             </Reveal>
           </div>
         </div>
