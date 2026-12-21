@@ -3,8 +3,7 @@ import Reveal from "../Reveal";
 import { Arrow } from "../Icons";
 
 /* Who runs on Oragon. Each card says whether it is a customer or a product
-   Oragonlabs built itself (owner, 2026-12-21: Shiga is a customer; Voiceit
-   and Choredesk are ours), so nobody reads our own products as customers.
+   Oragonlabs built itself, so nobody reads our own products as customers.
    Logos are each product's own app icon, copied into public/logos. */
 const ORGS = [
   {
