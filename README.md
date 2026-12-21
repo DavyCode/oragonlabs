@@ -17,6 +17,7 @@ npm run build   # production build
 | `/about` | `Mission` under the hero, the lab story, then `Problem` and `Pillars` right after the story, then the team, `Audiences` and `Azure` |
 | `/products` | Research programmes, plus `WhatWeBuild` (industries) |
 | `/sdk` | The Oragon SDK |
+| `/changelog` | What changed in each SDK release, from `lib/changelog.ts`; the next release shows as "Next release" until it is on PyPI |
 | `/investors` | Thesis, the round, use of funds, data room (hidden) |
 
 Docs are not on this site: the menu's **Docs** link goes to the public docs on
