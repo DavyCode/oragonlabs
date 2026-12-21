@@ -27,6 +27,43 @@ export const metadata: Metadata = pageMetadata({
   path: "/sdk",
 });
 
+/* Common questions, kept in step with the data page, the README and the
+   licence. */
+const FAQ: [string, ReactNode][] = [
+  [
+    "Isn't this just Ollama?",
+    "Both run the same open model files. Oragon is built for serving: many requests at once, answers checked against your documents, JSON that matches your schema, speech to text, and a licence for shipping it in a product. Our benchmarks compare the two on the same file and machine, with every script public.",
+  ],
+  [
+    "Is it as good as ChatGPT?",
+    "No, and we don't claim it is. Oragon runs open models, so answer quality depends on the model you choose. What Oragon adds is serving them reliably for high-volume work: sorting, extracting and answering from documents.",
+  ],
+  [
+    "Does my data leave my machine?",
+    <>
+      No. Prompts, answers and audio never leave it. What does travel: a device
+      ID (a one-way hash), usage counts, and your account key if you connected
+      one. Never content.{" "}
+      <DocsLink path="/data" className="underline">
+        The full list
+      </DocsLink>
+      .
+    </>,
+  ],
+  [
+    "Do I need a GPU?",
+    "No. It runs on a CPU and uses a GPU automatically when there is one.",
+  ],
+  [
+    "Which computers does it run on?",
+    "macOS 11+ on Apple silicon, and Linux on x86-64 (Ubuntu 20.04+, Debian 11+, Red Hat 8+). Linux arm64 runs on the CPU. Windows and Intel Macs are coming.",
+  ],
+  [
+    "Is it open source?",
+    "The SDK is open source (Apache 2.0). The engine is closed source and free within the free tier: up to US$1M a year in revenue and 16 lanes at once. Paid plans go further.",
+  ],
+];
+
 export default function SdkPage() {
   return (
     <>
@@ -288,6 +325,31 @@ export default function SdkPage() {
               >
                 Full documentation on PyPI <Arrow />
               </a>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* --- Common questions: bone, between the white pricing band and
+          the black contact band. */}
+      <section id="faq" className="bg-bone">
+        <div className="px-5 py-20 md:px-12 md:py-24">
+          <div className="mx-auto max-w-[1180px]">
+            <Reveal>
+              <p className="eyebrow mb-6">Common questions</p>
+              <h2 className="display max-w-[18ch] text-[clamp(26px,3vw,36px)]">
+                What people ask first.
+              </h2>
+            </Reveal>
+            <Reveal delay={80}>
+              <dl className="mt-10 grid gap-px border border-line bg-line md:grid-cols-2">
+                {FAQ.map(([question, answer]) => (
+                  <div key={question} className="bg-white p-7">
+                    <dt className="text-[17px] font-semibold tracking-[-0.01em]">{question}</dt>
+                    <dd className="mt-3 text-[15.5px] leading-relaxed text-ink-2">{answer}</dd>
+                  </div>
+                ))}
+              </dl>
             </Reveal>
           </div>
         </div>
