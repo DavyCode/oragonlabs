@@ -1,41 +1,40 @@
 import Reveal from "../Reveal";
 import { Arrow } from "../Icons";
 
-/* PLACEHOLDER CONTENT: industries are unconfirmed in the positioning brief
-   (§10, open items). Swap these three for your confirmed verticals and add one
-   concrete pilot per industry as they land: proof beats promises. */
+/* Research directions, not products for sale: each card says so in its
+   status row. Add a concrete pilot per industry as one lands. */
 const INDUSTRIES = [
   {
     eyebrow: "Healthcare",
     name: "Clinical intelligence, inside the building",
-    body: "Clinical decision support that runs inside the hospital. No patient record ever leaves the premises, and the system keeps working when the network doesn't.",
+    body: "We are researching clinical decision support that runs inside the hospital, so no patient record leaves the premises and it keeps working when the network doesn't.",
     specs: [
       ["Deployment", "On-premise, hospital-owned hardware"],
       ["Data residency", "Never leaves the building"],
       ["Connectivity", "Full offline operation"],
-      ["Languages", "[confirm local languages]"],
+      ["Status", "Research direction"],
     ],
   },
   {
     eyebrow: "Financial services",
     name: "Fraud and credit intelligence that stays in-country",
-    body: "Fraud detection and credit scoring that complies with local data-residency law out of the box, deployed in your own racks or in-region, priced against local transaction economics.",
+    body: "We are researching fraud detection and credit scoring that meet local data-residency law by design, deployed in your own racks or in-region.",
     specs: [
       ["Deployment", "In-country / private cloud"],
       ["Compliance", "Local data-protection law by design"],
       ["Latency", "In-region, no transcontinental hop"],
-      ["Pricing", "Flat annual licence, priced to local purchasing power"],
+      ["Status", "Research direction"],
     ],
   },
   {
     eyebrow: "Government services",
     name: "Citizen services on national infrastructure",
-    body: "Citizen-facing services in local languages, hosted on national infrastructure, owned and operated by the institutions that answer for them.",
+    body: "We are researching citizen services hosted on national infrastructure, owned and operated by the institutions that answer for them.",
     specs: [
       ["Deployment", "National / sovereign infrastructure"],
       ["Ownership", "Operated by your institution"],
       ["Model basis", "Open-weight, exportable, portable"],
-      ["Support", "[local engineering team location]"],
+      ["Status", "Research direction"],
     ],
   },
 ];
@@ -138,17 +137,13 @@ export default function WhatWeBuild() {
       <div className="px-5 pt-24 md:px-12 md:pt-32">
         <div className="mx-auto max-w-[1180px]">
           <Reveal>
-            <p className="eyebrow mb-6">What we build</p>
+            <p className="eyebrow mb-6">Where we are heading</p>
             <h2 className="display max-w-[14ch] text-[clamp(30px,4vw,48px)]">
               AI, put to work.
             </h2>
             <p className="mt-6 max-w-[60ch] text-[17px] leading-relaxed text-ink-2">
-              We partner with organisations across{" "}
-              <span className="text-ink">
-                [health, finance, agriculture, education and public services:
-                confirm industries]
-              </span>{" "}
-              to turn these principles into working systems.
+              Three industries we are researching. None is for sale yet; partners
+              can help shape them.
             </p>
           </Reveal>
         </div>
@@ -176,7 +171,7 @@ export default function WhatWeBuild() {
                       {ind.body}
                     </p>
                     <a href="#contact" className="btn mt-8">
-                      Talk to our team <Arrow />
+                      Shape this research <Arrow />
                     </a>
 
                     <dl className="mt-10 border border-line">

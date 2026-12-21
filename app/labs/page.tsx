@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/site";
+import { GITHUB_URL, pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Contact from "@/components/sections/Contact";
@@ -9,7 +9,7 @@ import { Arrow } from "@/components/Icons";
 export const metadata: Metadata = pageMetadata({
   title: "Labs",
   description:
-    "Oragon Labs is the research arm of Oragonlabs. We work on making capable AI small enough, cheap enough and local enough to run where it is actually needed. We publish what we find, including what fails.",
+    "Oragon Labs is the research arm of Oragonlabs. We work on making capable AI small enough, cheap enough and local enough to run where it is actually needed. We will publish what we find, including what fails.",
   path: "/labs",
 });
 
@@ -25,7 +25,7 @@ const OUTPUTS = [
   {
     n: "01",
     k: "Field notes",
-    v: "Short, concrete write-ups of what we tried and what happened. A model on hardware that shouldn't run it, a language nobody has benchmarked, a deployment that broke in an interesting way.",
+    v: "Coming soon. Short, concrete write-ups of what we tried and what happened: a model on hardware that shouldn't run it, a language nobody has benchmarked, a deployment that broke in an interesting way.",
   },
   {
     n: "02",
@@ -63,7 +63,7 @@ const HOW_WE_WORK = [
   {
     n: "04",
     k: "Publish",
-    v: "We write up what we learned, including what failed. A lab that only publishes its wins is a marketing department.",
+    v: "We will write up what we learned, including what failed. A lab that only publishes its wins is a marketing department.",
   },
 ];
 
@@ -131,7 +131,7 @@ export default function LabsPage() {
               <p className="mt-7 max-w-[56ch] text-[17px] leading-relaxed text-ink-2 md:text-[18px]">
                 Oragon Labs is our research arm. We work on one hard problem:
                 making capable AI small enough, cheap enough and local enough to
-                run where it is actually needed. We publish what we find,
+                run where it is actually needed. We will publish what we find,
                 including the experiments that fail.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -187,8 +187,8 @@ export default function LabsPage() {
                 </p>
                 <p className="max-w-[46ch] text-[19px] font-medium leading-relaxed tracking-[-0.01em]">
                   A lab that only publishes its wins is a marketing department.
-                  We publish the failures too. They are usually the more useful
-                  half.
+                  We will publish the failures too. They are usually the more
+                  useful half.
                 </p>
               </div>
             </Reveal>
@@ -217,13 +217,11 @@ export default function LabsPage() {
 
             <Reveal>
               <p className="mt-10 text-[14px] text-grey">
-                First benchmarks are on the{" "}
-                <Link href="#edge" className="text-ink underline">
-                  homepage
-                </Link>
-                : a 0.5B model at ~151 tokens a second on an M4 laptop, and 16
-                concurrent requests answered on one machine with no GPU. Written
-                field notes follow.
+                Our benchmarks, with every setting and script, are{" "}
+                <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="text-ink underline">
+                  on GitHub
+                </a>
+                . Written field notes are coming soon.
               </p>
             </Reveal>
           </div>

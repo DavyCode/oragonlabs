@@ -255,29 +255,29 @@ export default function SdkPage() {
             <Reveal delay={80} className="min-w-0">
               <p className="eyebrow mb-6">Pricing &amp; your data</p>
               <h2 className="display text-[clamp(26px,3vw,36px)]">
-                Free to build with, and free in production up to US$200K.
+                Free to build with, and free in production up to US$1M.
               </h2>
               <p className="mt-5 max-w-[48ch] text-[16px] leading-relaxed text-ink-2">
                 Commercial use is allowed on the free tier for anyone with up to
-                US$200K a year in revenue, in money raised and, for public
+                US$1M a year in revenue, in money raised and, for public
                 bodies and non-profits, in budget. No limit on users or servers.
               </p>
               <dl className="mt-8 border border-line">
                 {([
-                  ["Free", "Up to 4 lanes plus the queue, and every feature, including the HTTP API, GPU serving and speech to text"],
-                  ["Paid", "More than 4 lanes, many processes sharing one model, more speech, Oragon's licensed models, and production above US$200K"],
+                  ["Free", "Up to 16 chat lanes and 4 speech lanes plus the queue, and every feature, including the HTTP API, GPU serving and speech to text"],
+                  ["Paid", "More lanes, many processes sharing one model, more speech, Oragon's licensed models, fully offline use, and production above US$1M"],
                   [
                     "Account",
                     <>
-                      None for a computer&apos;s first 100,000 chat tokens, then a{" "}
+                      None for a computer&apos;s first 10 million chat tokens, then a{" "}
                       <a href={SIGNUP_URL} target="_blank" rel="noreferrer" className="underline">
                         free account
                       </a>
                     </>,
                   ],
-                  ["Prompts & answers", "Never leave the machine. No code path could send them"],
-                  ["Telemetry", "None. No crash reports, no update checks. The free tier checks in about once a week with usage counts, never content"],
-                  ["Air-gapped", "Supported. Licences work offline for their whole validity period"],
+                  ["Prompts & answers", "Never leave the machine, and neither does audio"],
+                  ["What goes online", "Model and engine downloads, a weekly free-tier check-in with usage counts only, a check when speech starts, and a daily look for Oragon notices and new speech models. Never content"],
+                  ["Air-gapped", "Paid licences work fully offline. The free tier works offline between weekly check-ins"],
                 ] as [string, ReactNode][]).map(([label, value]) => (
                   <div key={label} className="spec-cell">
                     <dt className="spec-label">{label}:</dt>
