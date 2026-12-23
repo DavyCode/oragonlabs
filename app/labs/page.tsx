@@ -25,7 +25,7 @@ const OUTPUTS = [
   {
     n: "01",
     k: "Field notes",
-    v: "Coming soon. Short, concrete write-ups of what we tried and what happened: a model on hardware that shouldn't run it, a language nobody has benchmarked, a deployment that broke in an interesting way.",
+    v: "Short, concrete write-ups of what we tried and what happened: a model on hardware that shouldn't run it, a language nobody has benchmarked, a deployment that broke in an interesting way.",
   },
   {
     n: "02",
@@ -221,7 +221,11 @@ export default function LabsPage() {
                 <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="text-ink underline">
                   on GitHub
                 </a>
-                . Written field notes are coming soon.
+                . Read what we found in the{" "}
+                <Link href="/labs/notes" className="text-ink underline">
+                  field notes
+                </Link>
+                .
               </p>
             </Reveal>
           </div>

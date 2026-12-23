@@ -17,6 +17,7 @@ const COLUMNS = [
     links: [
       ["Home", "/"],
       ["Labs", "/labs"],
+      ["Field notes", "/labs/notes"],
       ["Oragon models", "/models"],
       ["Oragon SDK", "/sdk"],
       ["Docs", DOCS_URL],

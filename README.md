@@ -14,6 +14,7 @@ npm run build   # production build
 | `/` | **Home** — built to pass the 8-second test: what Oragon is, proof, the four things we do, why CPU matters, how to start, contact. Keep it short; long-form copy belongs on the pages below. |
 | `/models` | **Oragon models** (coming soon) — CPU-first models, plus the open models the SDK runs today |
 | `/labs` | **Labs** — the research arm, plus `EdgeAI` (how we do it). Light hero, so it reads as a distinct destination. |
+| `/labs/notes` | **Field notes**, the lab's posts, newest first. Each note's text lives in `lib/notes.ts`; `/labs/notes/[slug]` renders it. |
 | `/about` | `Mission` under the hero, the lab story, then `Problem` and `Pillars` right after the story, then the team, `Audiences` and `Azure` |
 | `/products` | Research programmes, plus `WhatWeBuild` (industries) |
 | `/sdk` | The Oragon SDK |
