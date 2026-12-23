@@ -21,19 +21,15 @@ export const metadata: Metadata = pageMetadata({
    ------------------------------------------------------------------ */
 
 /** What the lab actually ships as a lab: outputs, not products. */
-const OUTPUTS: { n: string; k: string; v: string; href?: string; cta?: string }[] = [
+const OUTPUTS = [
   {
     n: "01",
     k: "Field notes",
-    href: "/labs/notes",
-    cta: "Read the notes",
     v: "Short, concrete write-ups of what we tried and what happened: a model on hardware that shouldn't run it, a language nobody has benchmarked, a deployment that broke in an interesting way.",
   },
   {
     n: "02",
     k: "Benchmarks",
-    href: "/labs/notes/oragon-vs-ollama",
-    cta: "Oragon and Ollama, measured",
     v: "Numbers measured on the hardware institutions here actually own, not on an A100 nobody in the room has. Reproducible, with the setup published alongside.",
   },
   {
@@ -214,11 +210,6 @@ export default function LabsPage() {
                     <p className="mt-3 text-[15px] leading-relaxed text-ink-2">
                       {o.v}
                     </p>
-                    {o.href && (
-                      <Link href={o.href} className="link-arrow mt-5">
-                        {o.cta} <Arrow />
-                      </Link>
-                    )}
                   </div>
                 </Reveal>
               ))}
