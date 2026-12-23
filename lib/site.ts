@@ -88,6 +88,7 @@ export function pageMetadata({
 export const ROUTES = [
   { path: "/", priority: 1 },
   { path: "/labs", priority: 0.9 },
+  { path: "/labs/notes", priority: 0.7 },
   { path: "/models", priority: 0.8 },
   { path: "/products", priority: 0.8 },
   { path: "/sdk", priority: 0.8 },

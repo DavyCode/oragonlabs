@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/site";
 import DocsLink from "@/components/DocsLink";
 import PageHero from "@/components/PageHero";
@@ -255,6 +256,11 @@ export default function SdkPage() {
                   </div>
                 ))}
               </dl>
+            </Reveal>
+            <Reveal>
+              <Link href="/labs/notes/oragon-vs-ollama" className="link-arrow mt-10 text-white/80">
+                Oragon and Ollama on the same machine <Arrow />
+              </Link>
             </Reveal>
           </div>
         </div>

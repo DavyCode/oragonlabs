@@ -47,13 +47,36 @@ two pages.
 | `/models` | Oragon models (coming soon), what they do, "Any model" (open-source and your own models, with the import command in the *Your own models* card), the ready-to-download table, and a closing band "Coming soon · Oragon models / Be first to run Oragon models." |
 | `/sdk` | The SDK in depth: install, code, features, platforms, stats. |
 | `/about` | Mission (under the hero), the lab story, **The problem**, **What we stand for** (pillars), team, audiences, Azure. |
-| `/labs` | Research, plus EdgeAI ("how we do it"). |
+| `/labs` | Research, plus EdgeAI ("how we do it"). Field notes (the posts) at `/labs/notes`. |
 | `/products` | Programmes, plus WhatWeBuild (industries). |
 | Docs | Live on the console (`DOCS_URL` = `sdk-app.oragonlabs.com/docs`), reached from the **Docs** menu item. Not a page on this site. |
 
 Homepage limits: at most **6 sections**. A new homepage section must replace
 one, not add a seventh. Mission, Problem, Pillars, Audiences and Azure stay
 off the homepage unless the user says otherwise.
+
+## Field notes (the lab's posts)
+
+`/labs/notes` lists the posts; each one's text is an entry in `lib/notes.ts`
+and `/labs/notes/[slug]` renders it. Newest first. This is the site's blog:
+do not start a second one.
+
+- **Nothing internal, ever.** A post says what was measured, the numbers,
+  what they mean for the reader and where the other side is ahead. It never
+  says how the engine works or why it is faster, engine settings or tuning,
+  our changes to llama.cpp or vLLM, how licensing, metering or the free tier
+  work, internal reports, plans or to-do items, internal decisions, people,
+  internal notebooks or servers, unreleased plans with dates, or what
+  Oragon's own models are built on.
+- Every number comes from a result file published in the SDK repository
+  (`benchmarks/results/`), and the post links to it. A number with no public
+  source does not go in.
+- Results in plain words: what was tested, the numbers, what it means.
+  Truthful, not absolute ("on these machines", "usually"). Say where a
+  competitor is ahead.
+- No em dashes. NVIDIA results are Oragon on vLLM; never claim more speed
+  than stock vLLM.
+- Read every line against these rules before it goes into a commit.
 
 ## Copy rules
 
