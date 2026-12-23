@@ -43,7 +43,7 @@ two pages.
 
 | Page | Owns |
 |---|---|
-| `/` Home | The 8-second answer only. Current order: **Hero** (with Voiceit card) → **InUse** (the measured numbers, a dashed rule, then the In use cards, one band) → **WhatWeDo** (Models, SDK, Products, Labs; one sentence each) → **WhyCPU** → **HowItWorks** (heading, then the `pip install oragon` line under it, three steps, Explore the SDK / Read the docs) → **Contact**. |
+| `/` Home | The 8-second answer only. Current order: **Hero** (with Voiceit card) → **InUse** (the measured numbers, a link to the benchmark note, a dashed rule, then the In use cards, one band) → **WhatWeDo** (Models, SDK, Products, Labs; one sentence each) → **WhyCPU** → **HowItWorks** (heading, then the `pip install oragon` line under it, three steps, Explore the SDK / Read the docs) → **Contact**. |
 | `/models` | Oragon models (coming soon), what they do, "Any model" (open-source and your own models, with the import command in the *Your own models* card), the ready-to-download table, and a closing band "Coming soon · Oragon models / Be first to run Oragon models." |
 | `/sdk` | The SDK in depth: install, code, features, platforms, stats. |
 | `/about` | Mission (under the hero), the lab story, **The problem**, **What we stand for** (pillars), team, audiences, Azure. |
@@ -108,7 +108,7 @@ do not start a second one.
   content width. The user prefers full-width cards over narrowed ones.
 - Copy buttons are the **copy icon** (tick once copied), never the word
   "Copy", on the website and in the console.
-- Nav: Labs · Models · Products · SDK · Docs · About, then Sign in, Sign up,
+- Nav: Labs · Blog · Models · Products · SDK · Docs · About (Blog is `/labs/notes`), then Sign in, Sign up,
   Partner with us. Signed in on the console (cookie `oragon_signed_in` on the
   oragonlabs.com domain, set by `shareSignIn` in `oragon-app/app.js`), Sign in
   and Sign up become one Dashboard link, as in the console's docs header. The full menu shows from `xl` (1280px); below that the

@@ -99,6 +99,28 @@ function NoteBlock({ block }: { block: Block }) {
           )}
         </div>
       );
+    case "image":
+      return (
+        <figure className="mt-8">
+          <div className="overflow-x-auto border border-line bg-white">
+            {/* A static SVG chart: next/image would only pass it through. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={block.src}
+              alt={block.alt}
+              width={block.width}
+              height={block.height}
+              loading="lazy"
+              className="block h-auto w-full min-w-[640px]"
+            />
+          </div>
+          {block.caption && (
+            <figcaption className="mt-4 max-w-[72ch] text-[14px] leading-relaxed text-grey">
+              {block.caption}
+            </figcaption>
+          )}
+        </figure>
+      );
     case "links":
       return (
         <div className="mt-6 flex flex-col gap-3">

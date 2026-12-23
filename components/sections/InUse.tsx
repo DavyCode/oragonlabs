@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import Reveal from "../Reveal";
 import { Arrow } from "../Icons";
 
@@ -59,6 +60,11 @@ export default function InUse() {
               </Reveal>
             ))}
           </div>
+          <Reveal>
+            <Link href="/labs/notes/oragon-vs-ollama" className="link-arrow mt-8">
+              Oragon and Ollama on the same machine <Arrow />
+            </Link>
+          </Reveal>
 
           <div className="rule-dashed mt-20 pt-20 md:mt-24 md:pt-24" />
 
