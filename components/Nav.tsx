@@ -17,6 +17,7 @@ import {
 // absolute href as a plain <a>.
 const LINKS = [
   { label: "Labs", href: "/labs" },
+  { label: "Blog", href: "/labs/notes" },
   { label: "Models", href: "/models" },
   { label: "Products", href: "/products" },
   { label: "SDK", href: "/sdk" },

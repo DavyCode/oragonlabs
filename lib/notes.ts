@@ -11,7 +11,10 @@ export type Block =
   | { kind: "h2"; text: string }
   | { kind: "list"; items: string[] }
   | { kind: "table"; head: string[]; rows: string[][]; caption?: string }
-  | { kind: "links"; items: [string, string][] };
+  | { kind: "links"; items: [string, string][] }
+  /** A chart from public/notes/<slug>/, copied from the SDK repository's
+      docs/media so it matches the published one. `alt` says what it shows. */
+  | { kind: "image"; src: string; alt: string; width: number; height: number; caption?: string };
 
 export type Note = {
   slug: string;
@@ -25,6 +28,7 @@ export type Note = {
 };
 
 const RESULTS = `${GITHUB_URL}/tree/main/benchmarks/results`;
+const CHARTS = "/notes/oragon-vs-ollama";
 
 export const NOTES: Note[] = [
   {
@@ -94,6 +98,47 @@ export const NOTES: Note[] = [
         ],
         caption:
           "Text per second counts tokens (pieces of words) written by all 16 requests together. December 2026.",
+      },
+      {
+        kind: "image",
+        src: `${CHARTS}/at-a-glance.svg`,
+        alt: "Oragon and Ollama, same machine, both at 16 requests at once: text per second on an Apple M4 GPU (721 and 496), an NVIDIA T4 (2,059 and 748) and CPU only (222 and 100); orders read from messages, memory used, start to first word, a long prompt and the same question asked again",
+        width: 960,
+        height: 526,
+        caption: "Every result at a glance. Each panel says whether higher or lower is better.",
+      },
+      { kind: "h2", text: "Machine by machine" },
+      {
+        kind: "image",
+        src: `${CHARTS}/benchmark-vs-ollama-cpu.svg`,
+        alt: "Apple M4, CPU only: tokens per second and time to first token at 1 to 32 requests at once, 2,000 requests at once (Ollama left 1,546 unanswered after 10 minutes), a long prompt, a repeated question and JSON to a schema",
+        width: 1040,
+        height: 600,
+        caption: "Apple M4, CPU only. No GPU at all.",
+      },
+      {
+        kind: "image",
+        src: `${CHARTS}/benchmark-vs-ollama.svg`,
+        alt: "Apple M4 GPU: tokens per second and time to first token at 1 to 32 requests at once, 2,000 requests at once, a long prompt, a repeated question and JSON to a schema",
+        width: 1040,
+        height: 600,
+        caption: "Apple M4, on its GPU.",
+      },
+      {
+        kind: "image",
+        src: `${CHARTS}/benchmark-vllm-vs-ollama-t4.svg`,
+        alt: "NVIDIA T4: total tokens per second at 1 to 32 requests at once (173 and 238 at 1, 2,059 and 748 at 16, 2,019 and 730 at 32), time to first token, and peak memory (5.1 and 1.5 GB)",
+        width: 960,
+        height: 380,
+        caption: "NVIDIA T4. Oragon runs the full 16-bit model, Ollama its 4-bit file. For one request alone, Ollama is faster, and it uses less memory.",
+      },
+      {
+        kind: "image",
+        src: `${CHARTS}/voice-vs-ollama.svg`,
+        alt: "Voice on an Apple M4, Oragon on the CPU and Ollama on the Apple GPU: speech to text word errors 7.3% and 8.1%, speed 33.6 and 14.0 times real time; text to speech first word heard 158 and 187 ms, speed 9.3 and 44.0 times real time",
+        width: 960,
+        height: 390,
+        caption: "Voice, Apple M4: Oragon on the CPU, Ollama on the Apple GPU (its voice runs only there). Once speaking, Ollama's voice is faster.",
       },
       { kind: "h2", text: "Where Ollama is ahead" },
       {
