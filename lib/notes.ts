@@ -50,7 +50,7 @@ export const NOTES: Note[] = [
           "Same machine for each pair, one runtime at a time, nothing else running.",
           "Same model, Qwen2.5 0.5B, from the same model file on the Mac.",
           "Both set to 16 requests at once: 16 lanes in Oragon, 16 parallel in Ollama.",
-          "Machines: a 16 GB MacBook with an Apple M4 (on its GPU, and on its CPU only), and an NVIDIA T4 graphics card on Kaggle.",
+          "Machines: a 16 GB MacBook with an Apple M4 (on its GPU, and on its CPU only), and a cloud machine with an NVIDIA T4 graphics card.",
           "On the T4, Oragon runs the full 16-bit model and Ollama its 4-bit file, each the way it normally runs there.",
         ],
       },
