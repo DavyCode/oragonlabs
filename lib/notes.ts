@@ -62,9 +62,9 @@ export const NOTES: Note[] = [
         rows: [
           [
             "Text per second, Apple M4, CPU only",
-            "222",
-            "100",
-            "2.2 times the text on a machine with no GPU.",
+            "236",
+            "104",
+            "2.3 times the text on a machine with no GPU.",
           ],
           [
             "Text per second, Apple M4 GPU",
@@ -80,8 +80,8 @@ export const NOTES: Note[] = [
           ],
           [
             "2,000 requests at once, CPU only",
-            "All answered in 19 minutes",
-            "1,546 still waiting after 10 minutes",
+            "All answered in 18 minutes",
+            "1,540 still waiting after 10 minutes",
             "A sudden rush is worked through, not left hanging.",
           ],
           [
@@ -98,12 +98,12 @@ export const NOTES: Note[] = [
           ],
         ],
         caption:
-          "Text per second counts tokens (pieces of words) written by all 16 requests together. December 2026.",
+          "Text per second counts tokens (pieces of words) written by all 16 requests together. December 2026. The CPU-only figures are from 29 December, with an Oragon build that is not released yet.",
       },
       {
         kind: "image",
         src: `${CHARTS}/at-a-glance.svg`,
-        alt: "Oragon and Ollama, same machine, both at 16 requests at once: text per second on an Apple M4 GPU (721 and 496), an NVIDIA T4 (2,059 and 748) and CPU only (222 and 100); orders read from messages, memory used, start to first word, a long prompt and the same question asked again",
+        alt: "Oragon and Ollama, same machine, both at 16 requests at once: text per second on an Apple M4 GPU (721 and 496), an NVIDIA T4 (2,080 and 743) and CPU only (236 and 104); orders read from messages, memory used, start to first word, a long prompt and the same question asked again",
         width: 960,
         height: 526,
         caption: "Every result at a glance. Each panel says whether higher or lower is better.",
