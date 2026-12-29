@@ -43,7 +43,7 @@ export const SDK_POINTS = [
   {
     k: "04",
     title: "Your data stays yours",
-    body: "No API key. Prompts, answers and audio never leave the machine; the free tier sends only weekly usage counts.",
+    body: "No API key. Prompts, answers and audio never leave the machine. The engine asks before it sends usage counts.",
   },
 ];
 
