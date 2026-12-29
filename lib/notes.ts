@@ -98,7 +98,7 @@ export const NOTES: Note[] = [
           ],
         ],
         caption:
-          "Text per second counts tokens (pieces of words) written by all 16 requests together. December 2026. The CPU-only figures are from 29 December, with an Oragon build that is not released yet.",
+          "Text per second counts tokens (pieces of words) written by all 16 requests together. December 2026. The CPU-only figures are from 29 December, with Oragon 0.1.18.",
       },
       {
         kind: "image",
