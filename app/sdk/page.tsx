@@ -42,9 +42,11 @@ const FAQ: [string, ReactNode][] = [
   [
     "Does my data leave my machine?",
     <>
-      No. Prompts, answers and audio never leave it. What does travel: a device
-      ID (a one-way hash), usage counts, and your account key if you connected
-      one. Never content.{" "}
+      No. Prompts, answers and audio never leave it. Before it first starts,
+      the engine asks you to agree to send usage counts, on every plan. What
+      does travel: a device ID (a one-way hash), usage counts, and your account
+      key if you connected one; a paid plan&apos;s machines also send load
+      figures and the hostname. Never content.{" "}
       <DocsLink path="/data" className="underline">
         The full list
       </DocsLink>
@@ -303,7 +305,7 @@ export default function SdkPage() {
               <dl className="mt-8 border border-line">
                 {([
                   ["Free", "Up to 16 chat lanes and 4 speech lanes plus the queue, and every feature, including the HTTP API, GPU serving and speech to text"],
-                  ["Paid", "More lanes, many processes sharing one model, more speech, Oragon's licensed models, fully offline use, and production above US$1M"],
+                  ["Paid", "More lanes, many processes sharing one model, more speech, Oragon's licensed models, offline use for the licence's whole validity, and production above US$1M"],
                   [
                     "Account",
                     <>
@@ -314,8 +316,8 @@ export default function SdkPage() {
                     </>,
                   ],
                   ["Prompts & answers", "Never leave the machine, and neither does audio"],
-                  ["What goes online", "Model and engine downloads, a weekly free-tier check-in with usage counts only, a check when speech starts, and a daily look for Oragon notices and new speech models. Never content"],
-                  ["Air-gapped", "Paid licences work fully offline. The free tier works offline between weekly check-ins"],
+                  ["What goes online", "Model and engine downloads, usage counts (the engine asks you to agree first, on every plan), a check when speech starts, and a daily look for Oragon notices and new speech models. Never content"],
+                  ["Air-gapped", "Paid licences work offline for their whole validity; on a machine that cannot reach your account, set ORAGON_CHECKIN=1 to agree. Free chat works offline for up to 10 days between check-ins (37 with a free account), speech for up to 10"],
                 ] as [string, ReactNode][]).map(([label, value]) => (
                   <div key={label} className="spec-cell">
                     <dt className="spec-label">{label}:</dt>
