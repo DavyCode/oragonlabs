@@ -51,6 +51,7 @@ export const NOTES: Note[] = [
           "Same model, Qwen2.5 0.5B, from the same model file on the Mac.",
           "Both set to 16 requests at once: 16 lanes in Oragon, 16 parallel in Ollama.",
           "Machines: a 16 GB MacBook with an Apple M4 (on its GPU, and on its CPU only), and a cloud machine with an NVIDIA T4 graphics card.",
+          "For text per second on the Mac, all requests share one long system prompt, as an assistant's instructions would be. On the T4 they share none.",
           "On the T4, Oragon runs the full 16-bit model and Ollama its 4-bit file, each the way it normally runs there.",
         ],
       },
@@ -73,8 +74,8 @@ export const NOTES: Note[] = [
           ],
           [
             "Text per second, NVIDIA T4",
-            "2,059",
-            "748",
+            "2,080",
+            "743",
             "2.8 times the text on the same graphics card.",
           ],
           [
