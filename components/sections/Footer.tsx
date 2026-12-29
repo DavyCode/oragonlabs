@@ -32,6 +32,7 @@ const COLUMNS = [
     links: [
       ["hello@oragonlabs.com", "mailto:hello@oragonlabs.com"],
       ["Partner with us", "/#contact"],
+      ["Privacy policy", "/privacy"],
     ],
   },
   {
