@@ -112,7 +112,7 @@ export const NOTES: Note[] = [
       {
         kind: "list",
         items: [
-          "One request on its own on the T4: 238 tokens a second against Oragon's 173.",
+          "One request on its own on the T4: 239 tokens a second against Oragon's 171.",
           "Memory on the T4: 1.5 GB against 5.1 GB. Oragon sets aside GPU memory up front so it can take many requests at once.",
           "On the Apple M4 GPU, it finished the 2,000 requests sooner: 5.6 minutes against 6.9.",
           "Its voice speaks 4.7 times faster once it has started (on the Apple GPU only).",
