@@ -18,6 +18,7 @@ const COLUMNS = [
       ["Home", "/"],
       ["Labs", "/labs"],
       ["Field notes", "/labs/notes"],
+      ["Benchmarks", "/labs/notes/oragon-vs-ollama"],
       ["Oragon models", "/models"],
       ["Oragon SDK", "/sdk"],
       ["Docs", DOCS_URL],
