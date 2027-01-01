@@ -8,6 +8,8 @@ import Reveal from "@/components/Reveal";
 import { InstallLine } from "@/components/CodeBlock";
 import { INSTALL } from "@/lib/sdk";
 import { Arrow } from "@/components/Icons";
+import StructuredData from "@/components/StructuredData";
+import { noteData } from "@/lib/structured-data";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -146,6 +148,7 @@ export default async function NotePage({ params }: Props) {
 
   return (
     <>
+      <StructuredData data={noteData(note)} />
       <PageHero
         eyebrow={`Field notes · ${formatNoteDate(note.date)}`}
         title={note.title}

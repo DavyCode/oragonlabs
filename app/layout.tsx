@@ -13,9 +13,9 @@ const inter = Inter({
 });
 
 const TITLE =
-  "Oragonlabs | AI Research lab - Mission-critical Sovereign AI for emerging markets";
+  "Oragonlabs | AI research lab: AI you own, instead of AI you rent";
 const DESCRIPTION =
-  "Oragonlabs is an AI research lab developing mission-critical solutions that are sovereign and affordable for businesses, governments and everyday people in emerging markets.";
+  "Oragonlabs is an AI research lab building private AI you own: the Oragon engine and SDK, small language models (coming soon), and products such as Voiceit.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

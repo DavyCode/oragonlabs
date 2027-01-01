@@ -13,7 +13,7 @@ import { INSTALL, PYPI_URL } from "@/lib/sdk";
 export const metadata: Metadata = pageMetadata({
   title: "Products",
   description:
-    "Voiceit, our live dictation and voice-notes app; the Oragon SDK for running AI models inside your own software; and the research directions Oragonlabs is building toward: intelligent video systems, assistive technology, identity infrastructure, defence and public safety, clinical support and financial infrastructure.",
+    "Voiceit, our live dictation and voice-notes app, the Oragon SDK for running AI models inside your own software, and the research directions we are building toward.",
   path: "/products",
 });
 

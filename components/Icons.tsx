@@ -23,6 +23,14 @@ export function Arrow(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+export function Star(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden {...props}>
+      <path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" />
+    </svg>
+  );
+}
+
 const stroke = {
   stroke: "currentColor",
   strokeWidth: 1.6,

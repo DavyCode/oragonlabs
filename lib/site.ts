@@ -25,6 +25,8 @@ export const SITE_URL = resolveSiteUrl();
 export const SITE_NAME = "Oragonlabs";
 /** The open-source Oragon SDK: code, README and the published benchmarks. */
 export const GITHUB_URL = "https://github.com/OragonLabs/oragon-sdk";
+/** The same repository on GitHub's API, for its star count. */
+export const GITHUB_API_URL = "https://api.github.com/repos/OragonLabs/oragon-sdk";
 /** What changed in each release, SDK and engine. /changelog redirects here. */
 export const CHANGELOG_URL = `${GITHUB_URL}/blob/main/CHANGELOG.md`;
 
@@ -49,6 +51,15 @@ export const DASHBOARD_URL = `${CONSOLE_URL}/dashboard`;
  * The nav reads it to show Dashboard instead of Sign in / Sign up.
  */
 export const SIGNED_IN_COOKIE = "oragon_signed_in";
+
+/** The share card (app/opengraph-image.tsx). Next attaches it only to the
+ *  homepage once a page has its own `openGraph`, so pages name it. */
+const SHARE_IMAGE = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "Oragonlabs | An AI research lab for the real world",
+};
 
 /**
  * Per-page metadata. The root layout's `openGraph` block is inherited
@@ -75,11 +86,13 @@ export function pageMetadata({
       description,
       url: path,
       locale: "en_US",
+      images: [SHARE_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: `${title} | ${SITE_NAME}`,
       description,
+      images: [SHARE_IMAGE],
     },
   };
 }

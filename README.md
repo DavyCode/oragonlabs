@@ -34,6 +34,8 @@ the console (`DOCS_URL` in `lib/site.ts`, `sdk-app.oragonlabs.com/docs`).
 | `components/PageHero.tsx` | Shared hero for subpages |
 | `components/Reveal.tsx` | Scroll-triggered fade-and-rise |
 | `components/Brand.tsx` | The "Fault O" mark, wordmark and lockup — `Mark` / `Wordmark` / `Logo` |
+| `components/GitHubStars.tsx` | The SDK repository's star count on the hero's GitHub button, refreshed hourly without a deploy |
+| `components/StructuredData.tsx` | schema.org data for search engines and AI assistants; the facts are in `lib/structured-data.ts` |
 | `components/Icons.tsx` | Six pillar icons + `Arrow` (inline SVG, original) |
 | `components/sections/Hero.tsx` | Homepage hero |
 | `components/sections/WhatWeDo.tsx` | Homepage: Models / SDK / Products / Labs cards |
