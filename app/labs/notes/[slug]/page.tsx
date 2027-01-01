@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/site";
 import { NOTES, formatNoteDate, noteBySlug, type Block } from "@/lib/notes";
 import PageHero from "@/components/PageHero";
-import Reveal from "@/components/Reveal";
 import { InstallLine } from "@/components/CodeBlock";
 import { INSTALL } from "@/lib/sdk";
 import { Arrow } from "@/components/Icons";
@@ -158,11 +157,11 @@ export default async function NotePage({ params }: Props) {
       <article className="blueprint bg-white">
         <div className="px-5 py-20 md:px-12 md:py-24">
           <div className="mx-auto max-w-[1180px]">
-            <Reveal>
-              {note.body.map((block, i) => (
-                <NoteBlock key={i} block={block} />
-              ))}
-            </Reveal>
+            {/* No Reveal here: it waits for a share of the whole article to
+                be on screen, which leaves a long one blank at first. */}
+            {note.body.map((block, i) => (
+              <NoteBlock key={i} block={block} />
+            ))}
           </div>
         </div>
       </article>
