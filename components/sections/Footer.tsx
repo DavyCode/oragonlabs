@@ -1,6 +1,6 @@
 import { Logo } from "../Brand";
 import DocsLink from "../DocsLink";
-import { CHANGELOG_URL, DOCS_URL, SIGN_IN_URL, SIGN_UP_URL } from "@/lib/site";
+import { CHANGELOG_URL, DOCS_URL, GITHUB_URL, SIGN_IN_URL, SIGN_UP_URL } from "@/lib/site";
 
 const COLUMNS = [
   {
@@ -38,7 +38,10 @@ const COLUMNS = [
   },
   {
     head: "Follow",
-    links: [["LinkedIn", "https://www.linkedin.com/company/oragonlabs"]],
+    links: [
+      ["GitHub", GITHUB_URL],
+      ["LinkedIn", "https://www.linkedin.com/company/oragonlabs"],
+    ],
   },
 ];
 

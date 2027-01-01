@@ -4,6 +4,8 @@ import WhatWeDo from "@/components/sections/WhatWeDo";
 import WhyCPU from "@/components/sections/WhyCPU";
 import HowItWorks from "@/components/sections/HowItWorks";
 import Contact from "@/components/sections/Contact";
+import StructuredData from "@/components/StructuredData";
+import { COMPANY_DATA } from "@/lib/structured-data";
 
 /* The 8-second homepage: what Oragon is (Hero), proof (InUse: the numbers, then who runs on it), the four things we do (WhatWeDo), why it
    matters (WhyCPU), how to start (HowItWorks), and a way to reach us.
@@ -16,6 +18,7 @@ import Contact from "@/components/sections/Contact";
 export default function Home() {
   return (
     <>
+      <StructuredData data={COMPANY_DATA} />
       <Hero />
       <InUse />
       <WhatWeDo />

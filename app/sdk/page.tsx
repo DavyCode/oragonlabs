@@ -8,6 +8,8 @@ import Reveal from "@/components/Reveal";
 import CodeBlock, { InstallLine } from "@/components/CodeBlock";
 import Contact from "@/components/sections/Contact";
 import { Arrow } from "@/components/Icons";
+import StructuredData from "@/components/StructuredData";
+import { ORAGON_DATA } from "@/lib/structured-data";
 import {
   HELLO,
   HELLO_OUTPUT,
@@ -22,9 +24,9 @@ import {
 } from "@/lib/sdk";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Oragon SDK",
+  title: "Oragon SDK: run LLMs and voice on your own CPU or GPU",
   description:
-    "pip install oragon. Run AI models inside your own software, on a laptop, server or datacenter, CPU or GPU, with typed errors, validated extraction, cited document answers, speech to text and an OpenAI-compatible API. Your data never leaves the machine.",
+    "Oragon is an inference engine and SDK for running language models and voice on your own machines, many requests at once. OpenAI-compatible API. pip install oragon.",
   path: "/sdk",
 });
 
@@ -70,6 +72,7 @@ const FAQ: [string, ReactNode][] = [
 export default function SdkPage() {
   return (
     <>
+      <StructuredData data={ORAGON_DATA} />
       <PageHero
         eyebrow="Oragon SDK · Python"
         title="Run AI models inside your own software."

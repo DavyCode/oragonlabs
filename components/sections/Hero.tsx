@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Arrow } from "../Icons";
+import GitHubStars from "../GitHubStars";
 import { GITHUB_URL } from "@/lib/site";
 
 /* The 8-second test: a first-time visitor should know what Oragon is, who
@@ -37,7 +38,7 @@ export default function Hero() {
                 rel="noreferrer"
                 className="btn btn-pill border-white/35 bg-transparent text-white hover:bg-white hover:text-black"
               >
-                GitHub <Arrow />
+                GitHub <GitHubStars /> <Arrow />
               </a>
               <a
                 href="#contact"

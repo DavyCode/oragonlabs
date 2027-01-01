@@ -3,9 +3,10 @@ import { ROUTES, SITE_URL } from "@/lib/site";
 import { NOTES } from "@/lib/notes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // No lastModified: the build date is not when a page changed, and search
+  // engines stop trusting a sitemap whose dates are always today.
   const pages: MetadataRoute.Sitemap = ROUTES.map(({ path, priority }) => ({
     url: `${SITE_URL}${path}`,
-    lastModified: new Date(),
     changeFrequency: "monthly",
     priority,
   }));
