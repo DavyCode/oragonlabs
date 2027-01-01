@@ -32,6 +32,122 @@ const CHARTS = "/notes/oragon-vs-ollama";
 
 export const NOTES: Note[] = [
   {
+    slug: "ollama-alternative-for-many-users",
+    title: "An Ollama alternative for many users at once: how to choose",
+    date: "2027-01-01",
+    summary:
+      "Ollama slowing down as more people use your app? First try one setting. If that is not enough, here is when to choose Oragon, vLLM or llama.cpp, with measured numbers.",
+    tags: ["Guides", "Ollama", "CPU", "GPU"],
+    body: [
+      {
+        kind: "p",
+        text: "Ollama is an easy way to run a model for yourself. The trouble often starts when an app built on it gets real users: several people ask at once, and answers take longer and longer to begin. This guide covers what to try first, and what to move to if you need more.",
+      },
+      { kind: "h2", text: "Why Ollama slows down with many users" },
+      {
+        kind: "p",
+        text: "On most machines, Ollama answers one request at a time for each model unless you change a setting. Everyone else waits in line, so the more people ask, the longer each one waits for the first word.",
+      },
+      { kind: "h2", text: "Try this first" },
+      {
+        kind: "p",
+        text: "Set OLLAMA_NUM_PARALLEL to the number of requests you want answered together, such as 4, and restart Ollama. It needs more memory, because each request takes its own share. If your app is then fast enough, you don't need to switch.",
+      },
+      { kind: "h2", text: "Which one to choose" },
+      {
+        kind: "table",
+        head: ["Your situation", "Look at", "Good to know", "Why"],
+        rows: [
+          [
+            "One person, or a few now and then",
+            "Ollama",
+            "Runs on Windows too",
+            "Simple to install, with a large model library. One request on its own can be faster than on Oragon.",
+          ],
+          [
+            "Many users, on a server or Mac without an NVIDIA card",
+            "Oragon",
+            "No Windows yet",
+            "Made for many requests at once, including on a CPU. Also does voice, and JSON that matches your schema.",
+          ],
+          [
+            "Many users, on NVIDIA cards, with a team to run it",
+            "vLLM",
+            "Open source",
+            "A widely used choice for GPU servers, with detailed control. Oragon runs vLLM for you on NVIDIA cards, so choose it for the simpler setup, not for more speed than vLLM.",
+          ],
+          [
+            "You want to set every option yourself",
+            "llama.cpp server",
+            "Open source",
+            "Runs on many kinds of hardware and answers several requests at once.",
+          ],
+        ],
+      },
+      { kind: "h2", text: "What we measured with 16 requests at once" },
+      {
+        kind: "p",
+        text: "We make Oragon, so check these for yourself: the scripts and raw results are public. Ollama was set to 16 in parallel, not left on its default.",
+      },
+      {
+        kind: "table",
+        head: ["Test", "Oragon", "Ollama", "What it means"],
+        rows: [
+          [
+            "Text per second, Apple M4, CPU only",
+            "236",
+            "104",
+            "2.3 times the text with no GPU, when requests share a long system prompt.",
+          ],
+          [
+            "Text per second, NVIDIA T4",
+            "2,080",
+            "743",
+            "2.8 times the text. Oragon ran the full 16-bit model, Ollama its 4-bit file.",
+          ],
+          [
+            "One request on its own, NVIDIA T4",
+            "171",
+            "239",
+            "Ollama is faster when only one person is asking.",
+          ],
+        ],
+        caption:
+          "Tokens (pieces of words) a second, with the Qwen2.5 0.5B model, December 2026. We did not test vLLM on its own or the llama.cpp server here. Bigger models are slower everywhere, so measure with yours.",
+      },
+      { kind: "h2", text: "How to move from Ollama to Oragon" },
+      {
+        kind: "list",
+        items: [
+          "Install it: pip install oragon",
+          "Start a model: oragon serve qwen2.5-1.5b",
+          "If your code uses the OpenAI client, change two things: the address, to http://127.0.0.1:8080/v1, and the model name.",
+          "If your code uses the ollama library, move those calls to the OpenAI client first. Oragon does not speak Ollama's own API.",
+          "Test with as many requests at once as you expect on a busy day, not just one.",
+        ],
+      },
+      { kind: "h2", text: "Before you switch" },
+      {
+        kind: "list",
+        items: [
+          "Oragon's SDK is open source (Apache 2.0). Its engine is closed source.",
+          "It is free, including in production, up to US$1M a year in revenue, with up to 16 requests answered at once. More than 16 needs a paid plan.",
+          "Before it first starts, the engine asks you to agree to send usage counts, and does not run without a yes. Your prompts, answers and audio are never part of it.",
+          "It runs on macOS and Linux. Windows is not supported yet.",
+        ],
+      },
+      {
+        kind: "links",
+        items: [
+          ["Step by step: switch from Ollama", `${GITHUB_URL}/blob/main/docs/switch-from-ollama.md`],
+          ["All the results, and where Ollama is ahead", "/labs/notes/oragon-vs-ollama"],
+          ["The benchmark scripts", `${GITHUB_URL}/tree/main/benchmarks`],
+          ["Ollama's own settings for many requests", "https://docs.ollama.com/faq"],
+        ],
+      },
+    ],
+  },
+  {
     slug: "oragon-vs-ollama",
     title: "Oragon and Ollama on the same machine, 16 requests at once",
     date: "2026-12-22",
