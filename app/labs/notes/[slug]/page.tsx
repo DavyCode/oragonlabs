@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/site";
 import { NOTES, formatNoteDate, noteBySlug, type Block } from "@/lib/notes";
 import PageHero from "@/components/PageHero";
-import { InstallLine } from "@/components/CodeBlock";
+import CodeBlock, { InstallLine } from "@/components/CodeBlock";
 import { INSTALL } from "@/lib/sdk";
 import { Arrow } from "@/components/Icons";
 import StructuredData from "@/components/StructuredData";
@@ -121,6 +121,15 @@ function NoteBlock({ block }: { block: Block }) {
             </figcaption>
           )}
         </figure>
+      );
+    case "code":
+      return (
+        <CodeBlock
+          code={block.code}
+          lang={block.lang}
+          label={block.label}
+          className="mt-6 max-w-[760px]"
+        />
       );
     case "links":
       return (
